@@ -475,8 +475,19 @@ void FileWriteDescriptor::finish() {
 bool ReadFile(
 		FileReadDescriptor &result,
 		const QString &name,
-		const QString &basePath) {
+		const QString &basePath,
+		ReadFileStatus *status) {
 	const auto base = basePath + name;
+	const auto found = QFileInfo::exists(base + 's')
+		|| QFileInfo::exists(base + '0')
+		|| QFileInfo::exists(base + '1');
+	auto readStatus = found ? ReadFileStatus::Corrupted : ReadFileStatus::NotFound;
+	const auto finish = [&](bool success) {
+		if (status) {
+			*status = success ? ReadFileStatus::Ok : readStatus;
+		}
+		return success;
+	};
 
 	// detect order of read attempts
 	QString toTry[2];
@@ -540,6 +551,7 @@ bool ReadFile(
 				).arg(version
 				).arg(name
 				).arg(AppVersion));
+			readStatus = ReadFileStatus::VersionTooNew;
 			continue;
 		}
 
@@ -578,9 +590,9 @@ bool ReadFile(
 			QFile::remove(toTry[1 - i]);
 		}
 
-		return true;
+		return finish(true);
 	}
-	return false;
+	return finish(false);
 }
 
 bool DecryptLocal(

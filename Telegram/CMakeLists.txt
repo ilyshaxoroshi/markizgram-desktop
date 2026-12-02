@@ -493,6 +493,8 @@ PRIVATE
     boxes/language_box.h
     boxes/max_invite_box.cpp
     boxes/max_invite_box.h
+    boxes/key_protection_box.cpp
+    boxes/key_protection_box.h
     boxes/moderate_messages_box.cpp
     boxes/moderate_messages_box.h
     boxes/music_attach_box.cpp
@@ -2072,6 +2074,11 @@ PRIVATE
     storage/file_download_web.h
     storage/file_upload.cpp
     storage/file_upload.h
+    storage/key_recovery.cpp
+    storage/key_recovery.h
+    storage/local_key_protection.h
+    storage/local_key_protection_stub.cpp
+    storage/local_key_protection_win.cpp
     storage/localimageloader.cpp
     storage/localimageloader.h
     storage/localstorage.cpp
@@ -2632,6 +2639,7 @@ if (MSVC)
     target_link_libraries(Telegram
     PRIVATE
         delayimp
+        crypt32
     )
     target_link_options(Telegram
     PRIVATE

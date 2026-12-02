@@ -112,6 +112,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ayu/ayu_infra.h"
 #include "ayu/ayu_settings.h"
 #include "ayu/features/streamer_mode/streamer_mode.h"
+#include "boxes/key_protection_box.h"
 
 
 namespace Core {
@@ -450,11 +451,19 @@ void Application::run() {
 	DEBUG_LOG(("Application Info: showing."));
 	_lastActivePrimaryWindow->finishFirstShow();
 
-	if (!_lastActivePrimaryWindow->locked() && cStartToSettings()) {
+	if (!_keyProtectionFailed
+		&& !_lastActivePrimaryWindow->locked()
+		&& cStartToSettings()) {
 		_lastActivePrimaryWindow->showSettings();
 	}
 
 	_lastActivePrimaryWindow->updateIsActiveFocus();
+
+	if (_keyProtectionFailed) {
+		showKeyProtectionFailed();
+	} else {
+		maybeOfferKeyProtection();
+	}
 
 	for (const auto &error : Shortcuts::Errors()) {
 		LOG(("Shortcuts Error: %1").arg(error));
@@ -548,6 +557,10 @@ void Application::showOpenGLCrashNotification() {
 
 void Application::startDomain() {
 	const auto state = _domain->start(QByteArray());
+	if (state == Storage::StartResult::KeyProtectionFailed) {
+		_keyProtectionFailed = true;
+		return;
+	}
 	if (state != Storage::StartResult::IncorrectPasscodeLegacy) {
 		// In case of non-legacy passcoded app all global settings are ready.
 		startSettingsAndBackground();
@@ -556,6 +569,28 @@ void Application::startDomain() {
 		lockByPasscode();
 		DEBUG_LOG(("Application Info: passcode needed..."));
 	}
+}
+
+void Application::showKeyProtectionFailed() {
+	const auto status = _domain->local().keyProtectionStatus();
+	_lastActivePrimaryWindow->show(KeyProtection::MakeLockedBox(
+		&_domain->local(),
+		status,
+		[] { Core::Restart(); }));
+}
+
+void Application::maybeOfferKeyProtection() {
+	if (_keyProtectionOffered
+		|| settings().readPref<bool>(KeyProtection::kOfferDismissedKey)
+		|| !_domain->started()
+		|| !_lastActivePrimaryWindow
+		|| _lastActivePrimaryWindow->locked()
+		|| !_domain->local().canEnableKeyProtection()) {
+		return;
+	}
+	_keyProtectionOffered = true;
+	_lastActivePrimaryWindow->show(
+		KeyProtection::MakeOfferBox(&_domain->local()));
 }
 
 void Application::startSettingsAndBackground() {

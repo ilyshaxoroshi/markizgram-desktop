@@ -24,6 +24,16 @@ enum class StartResult : uchar {
 	Success,
 	IncorrectPasscode,
 	IncorrectPasscodeLegacy,
+	KeyProtectionFailed,
+};
+
+enum class KeyProtectionStatus : uchar {
+	Legacy,
+	Protected,
+	WrongUser,
+	WrongDevice,
+	Corrupted,
+	Unavailable,
 };
 
 class Domain final {
@@ -47,12 +57,22 @@ public:
 	[[nodiscard]] rpl::producer<> localPasscodeChanged() const;
 	[[nodiscard]] bool hasLocalPasscode() const;
 
+	[[nodiscard]] KeyProtectionStatus keyProtectionStatus() const;
+	[[nodiscard]] bool canEnableKeyProtection() const;
+	[[nodiscard]] bool enableKeyProtection(const QString &recoveryKey);
+	[[nodiscard]] bool restoreFromRecovery(
+		const QString &name,
+		const QString &recoveryKey);
+	void resetKeyProtectionData();
+	[[nodiscard]] QString dataPath() const;
+
 private:
 	enum class StartModernResult {
 		Success,
 		IncorrectPasscode,
 		Failed,
 		Empty,
+		KeyProtectionFailed,
 	};
 
 	[[nodiscard]] StartModernResult startModern(const QByteArray &passcode);
@@ -61,6 +81,13 @@ private:
 		std::unique_ptr<Main::Account> account);
 	void generateLocalKey();
 	void encryptLocalKey(const QByteArray &passcode);
+	void writeKeyFile(
+		const QString &name,
+		bool sync,
+		const QByteArray &infoEncrypted = QByteArray());
+	[[nodiscard]] QByteArray serializedAccountsInfo() const;
+	[[nodiscard]] bool verifyProtectedKeyFile(
+		const QByteArray &expectedInfo) const;
 
 	const not_null<Main::Domain*> _owner;
 	const QString _dataName;
@@ -69,6 +96,11 @@ private:
 	MTP::AuthKeyPtr _passcodeKey;
 	QByteArray _passcodeKeySalt;
 	QByteArray _passcodeKeyEncrypted;
+	QByteArray _keyProtectSalt;
+	QByteArray _keyProtectBlob;
+	QString _keyProtectUserTag;
+	QString _keyProtectMachineTag;
+	KeyProtectionStatus _keyProtectionStatus = KeyProtectionStatus::Legacy;
 	int _oldVersion = 0;
 
 	bool _hasLocalPasscode = false;

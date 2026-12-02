@@ -395,6 +395,8 @@ private:
 	[[nodiscard]] bool readyToQuit();
 
 	void showOpenGLCrashNotification();
+	void showKeyProtectionFailed();
+	void maybeOfferKeyProtection();
 	void clearPasscodeLock();
 	void closeAdditionalWindows();
 
@@ -471,6 +473,8 @@ private:
 	rpl::variable<bool> _passcodeLock;
 	rpl::variable<bool> _setupEmailLock;
 	bool _screenIsLocked = false;
+	bool _keyProtectionOffered = false;
+	bool _keyProtectionFailed = false;
 
 	crl::time _shouldLockAt = 0;
 	base::Timer _autoLockTimer;

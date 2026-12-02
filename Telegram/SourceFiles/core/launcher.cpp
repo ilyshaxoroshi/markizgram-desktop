@@ -473,7 +473,9 @@ void Launcher::writeInstallBetaVersionsSetting() {
 }
 
 bool Launcher::checkPortableVersionFolder() {
-	return CheckPortableVersionFolder();
+	const auto result = CheckPortableVersionFolder();
+	_portable = QDir(cExeDir() + u"TelegramForcePortable"_q).exists();
+	return result;
 }
 
 QStringList Launcher::readArguments(int argc, char *argv[]) const {
@@ -501,6 +503,14 @@ QString Launcher::initialWorkingDir() const {
 
 bool Launcher::customWorkingDir() const {
 	return !_customWorkingDir.isEmpty();
+}
+
+bool Launcher::portable() const {
+	return _portable;
+}
+
+bool Launcher::noKeyProtect() const {
+	return _noKeyProtect;
 }
 
 void Launcher::prepareSettings() {
@@ -604,6 +614,7 @@ void Launcher::processArguments() {
 		{ "-startintray"    , KeyFormat::NoValues },
 		{ "-quit"           , KeyFormat::NoValues },
 		{ "-ghost"          , KeyFormat::NoValues },
+		{ "-nokeyprotect"   , KeyFormat::NoValues },
 		{ "-workdir"        , KeyFormat::OneValue },
 		{ "--"              , KeyFormat::AllLeftValues },
 		{ "-scale"          , KeyFormat::OneValue },
@@ -654,6 +665,7 @@ void Launcher::processArguments() {
 	gStartInTray = parseResult.contains("-startintray");
 	gQuit = parseResult.contains("-quit");
 	gGhost = parseResult.contains("-ghost");
+	_noKeyProtect = parseResult.contains("-nokeyprotect");
 	_customWorkingDir = parseResult.value("-workdir", {}).join(QString());
 	if (!_customWorkingDir.isEmpty()) {
 		_customWorkingDir = QDir(_customWorkingDir).absolutePath() + '/';

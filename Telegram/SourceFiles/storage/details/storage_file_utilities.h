@@ -36,6 +36,13 @@ struct FileReadDescriptor final {
 	QDataStream stream;
 };
 
+enum class ReadFileStatus : uchar {
+	Ok,
+	NotFound,
+	Corrupted,
+	VersionTooNew,
+};
+
 struct EncryptedDescriptor final {
 	EncryptedDescriptor();
 	explicit EncryptedDescriptor(uint32 size);
@@ -87,7 +94,8 @@ private:
 bool ReadFile(
 	FileReadDescriptor &result,
 	const QString &name,
-	const QString &basePath);
+	const QString &basePath,
+	ReadFileStatus *status = nullptr);
 
 bool DecryptLocal(
 	EncryptedDescriptor &result,

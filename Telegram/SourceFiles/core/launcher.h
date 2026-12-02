@@ -32,6 +32,8 @@ public:
 	const QStringList &arguments() const;
 	QString initialWorkingDir() const;
 	bool customWorkingDir() const;
+	bool portable() const;
+	bool noKeyProtect() const;
 
 	uint64 installationTag() const;
 	QByteArray instanceHash() const;
@@ -90,6 +92,8 @@ private:
 
 	QString _initialWorkingDir;
 	QString _customWorkingDir;
+	bool _portable = false;
+	bool _noKeyProtect = false;
 
 };
 
