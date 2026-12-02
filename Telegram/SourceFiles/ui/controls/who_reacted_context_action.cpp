@@ -28,7 +28,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtCore/QLocale>
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ui/ayu_userpic.h"
 
 

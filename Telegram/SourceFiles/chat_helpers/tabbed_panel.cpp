@@ -19,7 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/options.h"
 #include "styles/style_chat_helpers.h"
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ayu_settings.h"
 
 

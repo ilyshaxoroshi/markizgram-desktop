@@ -22,7 +22,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_session_controller.h"
 #include "styles/style_settings.h"
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ui/settings/settings_ayu_utils.h"
 
 

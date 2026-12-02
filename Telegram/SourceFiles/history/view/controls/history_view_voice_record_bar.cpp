@@ -54,7 +54,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <tgcalls/VideoCaptureInterface.h>
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ayu_settings.h"
 #include "boxes/abstract_box.h"
 

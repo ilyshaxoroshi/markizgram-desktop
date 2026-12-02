@@ -28,7 +28,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtGui/QFontDatabase>
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ayu_settings.h"
 #include "ui/chat/chat_style_radius.h"
 

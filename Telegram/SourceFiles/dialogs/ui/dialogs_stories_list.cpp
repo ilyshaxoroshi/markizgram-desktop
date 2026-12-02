@@ -31,7 +31,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "base/debug_log.h"
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ui/ayu_userpic.h"
 
 

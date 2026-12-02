@@ -23,7 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #import <AppKit/NSMenu.h>
 #import <AppKit/NSStatusItem.h>
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ayu_settings.h"
 
 

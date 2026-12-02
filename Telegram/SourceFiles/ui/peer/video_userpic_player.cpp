@@ -19,7 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/empty_userpic.h"
 #include "ui/painter.h"
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ui/ayu_userpic.h"
 
 

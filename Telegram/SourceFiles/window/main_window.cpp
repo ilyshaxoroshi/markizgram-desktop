@@ -60,7 +60,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <kurlmimedata.h>
 
-// AyuGram includes
+// MarkizGram includes
 #include "ayu/ui/ayu_logo.h"
 
 
@@ -921,7 +921,7 @@ void MainWindow::updateTitle() {
 		: Dialogs::Key();
 	const auto thread = key ? key.thread() : nullptr;
 	if (!thread) {
-		setTitle((user.isEmpty() ? u"AyuGram"_q : user) + added + suffix);
+		setTitle((user.isEmpty() ? u"MarkizGram"_q : user) + added + suffix);
 		return;
 	}
 	const auto history = thread->owningHistory();

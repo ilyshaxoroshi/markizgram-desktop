@@ -1,5 +1,5 @@
-#define MyAppShortName "AyuGram"
-#define MyAppName "AyuGram Desktop"
+#define MyAppShortName "MarkizGram"
+#define MyAppName "MarkizGram Desktop"
 #define MyAppPublisher "Radolyn Labs"
 #define MyAppURL "https://github.com/AyuGram"
 #define MyAppExeName "AyuGram.exe"

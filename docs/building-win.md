@@ -28,7 +28,7 @@ Choose an empty folder for the future build, for example **D:\\TBuild**. It will
 ## Initialize terminal
 
 Before preparing libraries and running build commands, initialize the Visual Studio environment for your target architecture.
-The default modern toolset from Visual Studio 2026 (`v145`) does not support Windows 7, so for AyuGram Desktop you must use `-vcvars_ver=14.44` (`v144.4`, based on `v143` with Windows 7 support).
+The default modern toolset from Visual Studio 2026 (`v145`) does not support Windows 7, so for MarkizGram Desktop you must use `-vcvars_ver=14.44` (`v144.4`, based on `v143` with Windows 7 support).
 
 For Visual Studio installation:
 
